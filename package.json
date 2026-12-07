@@ -15,7 +15,7 @@
 		"lit": "^3.3.3"
 	},
 	"devDependencies": {
-		"@babylonjs/core": "^9.31.0",
+		"@babylonjs/core": "^9.38.1",
 		"@biomejs/biome": "2.6.9",
 		"typescript": "^7.0.2",
 		"vite": "^8.4.0"
