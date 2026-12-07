@@ -17,6 +17,7 @@ A modern starter template combining BabylonJS for 3D rendering with Google's Lit
 ## What's Included
 
 This starter demonstrates:
+
 - Full-screen 3D canvas with BabylonJS
 - Interactive Lit UI components overlaying the 3D scene
 - Control panel with buttons to manipulate the scene
@@ -36,17 +37,20 @@ This starter demonstrates:
 ### Installation
 
 1. **Use this template** to create a new repository (or clone it):
+
    ```bash
    git clone https://github.com/axeljaeger/babylonjs-lit-github-starter.git
    cd babylonjs-lit-github-starter
    ```
 
 2. **Install dependencies**:
+
    ```bash
    npm install
    ```
 
 3. **Start the development server**:
+
    ```bash
    npm run dev
    ```
@@ -85,6 +89,7 @@ babylonjs-lit-github-starter/
 ### BabylonJS Scene
 
 The 3D scene is initialized in `src/main.ts` and includes:
+
 - A FreeCamera for navigation
 - HemisphericLight for illumination
 - A textured sphere
@@ -120,6 +125,7 @@ The workflow file is located at `.github/workflows/deploy.yml`
 ### Adopting the Template
 
 If you plan to publish to npm:
+
 1. Update the `name` field in `package.json`
 2. Update repository URLs in `package.json`
 3. Update the title in `index.html`
@@ -134,17 +140,17 @@ import { customElement, property } from 'lit/decorators.js';
 
 @customElement('my-component')
 export class MyComponent extends LitElement {
-  @property({ type: String }) name = 'World';
+	@property({ type: String }) name = 'World';
 
-  static styles = css`
+	static styles = css`
     :host {
       display: block;
     }
   `;
 
-  render() {
-    return html`<div>Hello, ${this.name}!</div>`;
-  }
+	render() {
+		return html`<div>Hello, ${this.name}!</div>`;
+	}
 }
 ```
 
