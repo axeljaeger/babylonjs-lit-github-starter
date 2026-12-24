@@ -57,6 +57,8 @@ This starter demonstrates:
 
 4. **Open your browser** and navigate to `http://localhost:3000`
 
+The dev server is only reachable from your own machine. To open the app on another device in a network you trust, run `npm run dev -- --host`.
+
 ## Development Commands
 
 - `npm run dev` - Start the development server with hot reload
@@ -64,7 +66,7 @@ This starter demonstrates:
 - `npm run build:analyze` - Build with detailed bundle size analysis
 - `npm run preview` - Preview the production build locally
 - `npm run lint` - Run Biome linter
-- `npm run format` - Format code with Biome
+- `npm run format` - Check the formatting with Biome
 
 ## Project Structure
 
@@ -72,11 +74,12 @@ This starter demonstrates:
 babylonjs-lit-github-starter/
 ├── src/
 │   ├── components/
-│   │   ├── ui-button.ts      # Reusable Lit button component
 │   │   └── ui-panel.ts       # Main control panel component
 │   ├── main.ts               # Entry point - BabylonJS + Lit initialization
 │   ├── style.css             # Global styles
 │   └── vite-env.d.ts         # Vite type definitions
+├── public/
+│   └── favicon.svg
 ├── index.html                # HTML entry point
 ├── package.json              # Dependencies and scripts
 ├── tsconfig.json             # TypeScript configuration
@@ -97,12 +100,9 @@ The 3D scene is initialized in `src/main.ts` and includes:
 
 ### Lit Components
 
-UI components are built with Lit and include:
+The control panel is the Lit component `src/components/ui-panel.ts`. Its styles live in `static styles` and are encapsulated by the shadow DOM.
 
-1. **ui-button.ts** - A reusable styled button component
-2. **ui-panel.ts** - A control panel with multiple interactive features
-
-The components communicate with the BabylonJS scene through property bindings and event handlers.
+The component communicates with the BabylonJS scene through property bindings and event handlers.
 
 ### Integration
 
@@ -110,7 +110,7 @@ The Lit components receive references to the BabylonJS scene objects (scene, cam
 
 ## Deployment to GitHub Pages
 
-The repository includes a GitHub Actions workflow that automatically builds and deploys your project to GitHub Pages on every push.
+The repository includes a GitHub Actions workflow that automatically builds and deploys your project to GitHub Pages on every push to the default branch. It uses relative paths, so it works for any repository name.
 
 ### Setup
 
@@ -118,7 +118,7 @@ The repository includes a GitHub Actions workflow that automatically builds and 
 2. Under "Source", select **GitHub Actions**
 3. Push to your main branch, and the workflow will automatically deploy
 
-The workflow file is located at `.github/workflows/deploy.yml`
+The workflow file is located at `.github/workflows/publish-to-pages.yml`
 
 ## Customization
 
@@ -127,8 +127,7 @@ The workflow file is located at `.github/workflows/deploy.yml`
 If you plan to publish to npm:
 
 1. Update the `name` field in `package.json`
-2. Update repository URLs in `package.json`
-3. Update the title in `index.html`
+2. Update the title in `index.html`
 
 ### Adding More Components
 

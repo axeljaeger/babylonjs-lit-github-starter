@@ -1,9 +1,9 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig(({ mode }) => ({
-	base: '/babylonjs-lit-github-starter/',
+	// Relative paths work for any repository name on GitHub Pages
+	base: './',
 	server: {
-		host: true,
 		port: 3000,
 		strictPort: true,
 	},

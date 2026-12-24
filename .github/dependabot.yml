@@ -11,6 +11,12 @@ updates:
       babylonjs:
         patterns:
           - "@babylonjs/*"
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
 
   # GitHub Actions
   - package-ecosystem: "github-actions"
