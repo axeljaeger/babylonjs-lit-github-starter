@@ -4,7 +4,7 @@
 	"version": "0.0.0",
 	"type": "module",
 	"scripts": {
-		"dev": "vite --host",
+		"dev": "vite",
 		"build": "tsc && vite build",
 		"build:analyze": "tsc && vite build --mode analyze",
 		"preview": "vite preview",
@@ -15,9 +15,9 @@
 		"lit": "^3.3.3"
 	},
 	"devDependencies": {
-		"@babylonjs/core": "^9.38.1",
-		"@biomejs/biome": "2.6.10",
-		"typescript": "^7.0.2",
-		"vite": "^8.4.1"
+		"@babylonjs/core": "^9.40.0",
+		"@biomejs/biome": "2.6.12",
+		"typescript": "^7.1.2",
+		"vite": "^8.4.6"
 	}
 }

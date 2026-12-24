@@ -1,5 +1,4 @@
 import './style.css';
-import './components.css';
 import './components/ui-panel';
 
 import { FreeCamera } from '@babylonjs/core/Cameras/freeCamera';
@@ -11,7 +10,6 @@ import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { CreateGround } from '@babylonjs/core/Meshes/Builders/groundBuilder';
 import { CreateSphere } from '@babylonjs/core/Meshes/Builders/sphereBuilder';
 import { Scene } from '@babylonjs/core/scene';
-import type { UiPanel } from './components/ui-panel';
 
 // Get the canvas element
 const canvas = document.getElementById('renderCanvas') as HTMLCanvasElement;
@@ -70,7 +68,7 @@ window.addEventListener('resize', () => {
 });
 
 // Connect the UI panel to the scene
-const uiPanel = document.getElementById('control-panel') as unknown as UiPanel;
+const uiPanel = document.querySelector('ui-panel');
 if (uiPanel) {
 	uiPanel.scene = scene;
 	uiPanel.sphere = sphere;
