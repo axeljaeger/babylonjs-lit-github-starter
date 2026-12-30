@@ -56,6 +56,11 @@ export class AppSidebar extends LitElement {
       text-align: right;
     }
 
+    /* Keeps the colors in one row, whatever the font */
+    .colors {
+      display: flex;
+    }
+
     .color {
       padding: 0 0.7rem;
       font-weight: bold;
@@ -110,7 +115,7 @@ export class AppSidebar extends LitElement {
       <details open>
         <summary>Lit + BabylonJS</summary>
         <span class="label">Sphere Color</span>
-        <div>
+        <div class="colors">
           ${colors.map(
             ({ value, label }) => html`
               <label class="color ${value}">
