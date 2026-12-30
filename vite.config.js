@@ -19,6 +19,8 @@ export default defineConfig(({ mode }) => ({
 									{
 										name: 'babylonjs',
 										test: /node_modules\/@babylonjs\/core/,
+										// Lazily loaded parts such as WebGPU shaders keep their own chunks
+										tags: ['$initial'],
 									},
 									{
 										name: 'lit',
