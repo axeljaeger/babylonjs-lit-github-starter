@@ -1,26 +1,27 @@
 {
-	"name": "babylonjs-lit-github-starter",
-	"private": true,
-	"version": "0.0.0",
-	"type": "module",
-	"scripts": {
-		"dev": "vite",
-		"build": "tsc && vite build",
-		"build:analyze": "tsc && vite build --mode analyze",
-		"preview": "vite preview",
-		"lint": "biome lint",
-		"format": "biome format",
-		"test:e2e": "playwright test"
-	},
-	"dependencies": {
-		"lit": "^3.3.3"
-	},
-	"devDependencies": {
-		"@babylonjs/core": "^9.40.0",
-		"@biomejs/biome": "2.6.12",
-		"@playwright/test": "^1.66.1",
-		"sonda": "^0.15.0",
-		"typescript": "^7.1.2",
-		"vite": "^8.4.6"
-	}
+  "name": "babylonjs-lit-github-starter",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "build:analyze": "tsc && vite build --mode analyze",
+    "preview": "vite preview",
+    "lint": "biome lint",
+    "format": "biome format",
+    "format:fix": "biome format --fix",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@babylonjs/core": "^9.40.0",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@playwright/test": "^1.66.1",
+    "sonda": "^0.15.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
 }
