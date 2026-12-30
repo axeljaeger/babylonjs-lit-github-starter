@@ -130,7 +130,7 @@ html`
     @color-change=${this.onColorChange}
     @reset-camera=${() => this.babylon.resetCamera()}
   ></app-sidebar>
-`
+`;
 ```
 
 `app-sidebar.ts` knows nothing about BabylonJS and only works with attributes and events.
