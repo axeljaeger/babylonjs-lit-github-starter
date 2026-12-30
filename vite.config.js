@@ -1,31 +1,41 @@
+import Sonda from 'sonda/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig(({ mode }) => ({
 	// Relative paths work for any repository name on GitHub Pages
 	base: './',
+	plugins: [
+		mode === 'analyze' &&
+			Sonda({
+				outputDir: 'dist',
+				filename: 'bundle-report',
+				format: ['html', 'json'],
+				open: false,
+				gzip: true,
+			}),
+	],
 	server: {
 		port: 3000,
 		strictPort: true,
 	},
 	build: {
+		// Sonda needs source maps, the published build does not include them
+		sourcemap: mode === 'analyze',
 		chunkSizeWarningLimit: 1600,
 		rolldownOptions: {
 			output: {
-				codeSplitting:
-					mode === 'analyze'
-						? undefined
-						: {
-								groups: [
-									{
-										name: 'babylonjs',
-										test: /node_modules\/@babylonjs\/core/,
-									},
-									{
-										name: 'lit',
-										test: /node_modules\/(?:lit|lit-html|lit-element|@lit)\//,
-									},
-								],
-							},
+				codeSplitting: {
+					groups: [
+						{
+							name: 'babylonjs',
+							test: /node_modules\/@babylonjs\/core/,
+						},
+						{
+							name: 'lit',
+							test: /node_modules\/(?:lit|lit-html|lit-element|@lit)\//,
+						},
+					],
+				},
 			},
 		},
 		// Show detailed chunk information in analyze mode
