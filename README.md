@@ -63,7 +63,7 @@ The dev server is only reachable from your own machine. To open the app on anoth
 
 - `npm run dev` - Start the development server with hot reload
 - `npm run build` - Build for production
-- `npm run build:analyze` - Build with detailed bundle size analysis
+- `npm run build:analyze` - Build and write a [Sonda](https://sonda.dev/) bundle size report to `dist/bundle-report.html`. Every pull request gets the same report, linked in the summary of the **Bundle report** workflow run
 - `npm run preview` - Preview the production build locally
 - `npm run lint` - Run Biome linter
 - `npm run format` - Check the formatting with Biome
