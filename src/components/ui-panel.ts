@@ -1,25 +1,145 @@
 import type { FreeCamera } from '@babylonjs/core/Cameras/freeCamera';
+import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import type { Mesh } from '@babylonjs/core/Meshes/mesh';
 import type { Scene } from '@babylonjs/core/scene';
-import { html, LitElement } from 'lit';
+import { css, html, LitElement } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 
 @customElement('ui-panel')
 export class UiPanel extends LitElement {
-	@property({ type: Object }) scene?: Scene;
-	@property({ type: Object }) sphere?: Mesh;
-	@property({ type: Object }) camera?: FreeCamera;
+	static styles = css`
+		:host {
+			display: block;
+		}
+
+		.panel {
+			position: fixed;
+			top: 20px;
+			right: 20px;
+			background: rgba(0, 0, 0, 0.85);
+			backdrop-filter: blur(10px);
+			border-radius: 12px;
+			padding: 20px;
+			min-width: 250px;
+			box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+			color: white;
+		}
+
+		h2 {
+			margin: 0 0 16px 0;
+			font-size: 18px;
+			font-weight: 600;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+		}
+
+		section {
+			margin-bottom: 16px;
+		}
+
+		section:last-child {
+			margin-bottom: 0;
+		}
+
+		fieldset {
+			border: none;
+			padding: 0;
+			margin: 0;
+		}
+
+		legend {
+			display: block;
+			margin-bottom: 8px;
+			font-size: 12px;
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+			opacity: 0.7;
+			padding: 0;
+		}
+
+		.button-group {
+			display: flex;
+			gap: 8px;
+			flex-wrap: wrap;
+		}
+
+		.info {
+			font-size: 14px;
+			padding: 10px;
+			background: rgba(255, 255, 255, 0.1);
+			border-radius: 6px;
+			margin-bottom: 16px;
+		}
+
+		.fps {
+			font-weight: 600;
+			color: #4ade80;
+		}
+
+		/* Button styles */
+		button {
+			padding: 10px 20px;
+			font-size: 14px;
+			font-weight: 500;
+			color: white;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			border: none;
+			border-radius: 6px;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+			font-family: inherit;
+		}
+
+		button:hover:not(:disabled) {
+			transform: translateY(-2px);
+			box-shadow: 0 4px 12px rgba(102, 126, 234, 0.6);
+		}
+
+		button:active:not(:disabled) {
+			transform: translateY(0);
+		}
+
+		button:disabled {
+			opacity: 0.5;
+			cursor: not-allowed;
+		}
+
+		/* Repository link styles */
+		.repo-link {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			color: rgba(255, 255, 255, 0.6);
+			text-decoration: none;
+			font-size: 13px;
+			padding-top: 16px;
+			margin-top: 16px;
+			border-top: 1px solid rgba(255, 255, 255, 0.1);
+			transition: color 0.2s ease;
+		}
+
+		.repo-link:hover {
+			color: rgba(255, 255, 255, 0.9);
+		}
+
+		.repo-link svg {
+			flex-shrink: 0;
+		}
+	`;
+
+	// Objects are only set as properties, never as HTML attributes
+	@property({ attribute: false }) scene?: Scene;
+	@property({ attribute: false }) sphere?: Mesh;
+	@property({ attribute: false }) camera?: FreeCamera;
 
 	@state() private _fps = 0;
 
 	private _fpsInterval?: number;
-
-	// No shadow DOM - use global styles
-	createRenderRoot() {
-		return this;
-	}
 
 	connectedCallback() {
 		super.connectedCallback();
@@ -33,7 +153,7 @@ export class UiPanel extends LitElement {
 
 	render() {
 		return html`
-			<aside class="panel" role="complementary" aria-label="Control Panel">
+			<aside class="panel" aria-label="Control Panel">
 				<h2>🎮 Control Panel</h2>
 
 				<section class="info" aria-label="Performance Information">
@@ -44,13 +164,13 @@ export class UiPanel extends LitElement {
 					<fieldset>
 						<legend class="control-label">Sphere Color</legend>
 						<div class="button-group" role="group" aria-label="Color selection">
-							<button @click=${() => this._changeSphereColor(1, 0, 0)}>
+							<button type="button" @click=${() => this._changeSphereColor(1, 0, 0)}>
 								Red
 							</button>
-							<button @click=${() => this._changeSphereColor(0, 1, 0)}>
+							<button type="button" @click=${() => this._changeSphereColor(0, 1, 0)}>
 								Green
 							</button>
-							<button @click=${() => this._changeSphereColor(0, 0, 1)}>
+							<button type="button" @click=${() => this._changeSphereColor(0, 0, 1)}>
 								Blue
 							</button>
 						</div>
@@ -60,7 +180,7 @@ export class UiPanel extends LitElement {
 				<section class="control-group">
 					<fieldset>
 						<legend class="control-label">Camera</legend>
-						<button @click=${this._resetCamera}>Reset Camera</button>
+						<button type="button" @click=${this._resetCamera}>Reset Camera</button>
 					</fieldset>
 				</section>
 
@@ -81,13 +201,9 @@ export class UiPanel extends LitElement {
 	}
 
 	private _changeSphereColor(r: number, g: number, b: number) {
-		if (this.sphere?.material) {
-			const material = this.sphere.material as unknown as {
-				diffuseColor?: Color3;
-			};
-			if (material.diffuseColor) {
-				material.diffuseColor = new Color3(r, g, b);
-			}
+		const material = this.sphere?.material;
+		if (material instanceof StandardMaterial) {
+			material.diffuseColor = new Color3(r, g, b);
 		}
 	}
 
