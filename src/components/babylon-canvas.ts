@@ -1,4 +1,4 @@
-import { FreeCamera } from '@babylonjs/core/Cameras/freeCamera';
+import { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera';
 import { Engine } from '@babylonjs/core/Engines/engine';
 import { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
@@ -10,8 +10,6 @@ import { Scene } from '@babylonjs/core/scene';
 import { css, html, LitElement, type PropertyValues } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
 import type { ColorPreset } from './app-sidebar.ts';
-
-const initialCameraPosition = new Vector3(0, 5, -10);
 
 const colorLookup: Record<ColorPreset, Color3> = {
   red: Color3.Red(),
@@ -41,7 +39,7 @@ export class BabylonCanvas extends LitElement {
 
   // BabylonJS draws these itself, so they are normal fields: a change does not render the element again
   private engine?: Engine;
-  private camera?: FreeCamera;
+  private camera?: ArcRotateCamera;
   private sphereMaterial?: StandardMaterial;
   private fpsInterval?: number;
 
@@ -78,9 +76,7 @@ export class BabylonCanvas extends LitElement {
   }
 
   resetCamera() {
-    if (!this.camera) return;
-    this.camera.position = initialCameraPosition.clone();
-    this.camera.setTarget(Vector3.Zero());
+    this.camera?.restoreState();
   }
 
   private applyColor() {
@@ -94,12 +90,16 @@ export class BabylonCanvas extends LitElement {
     const scene = new Scene(engine);
     this.engine = engine;
 
-    this.camera = new FreeCamera(
+    // Orbits the center of the sphere
+    this.camera = new ArcRotateCamera(
       'camera',
-      initialCameraPosition.clone(),
+      -Math.PI / 2,
+      Math.PI / 3,
+      10,
+      new Vector3(0, 1, 0),
       scene,
     );
-    this.camera.setTarget(Vector3.Zero());
+    this.camera.storeState();
     this.camera.attachControl(this.canvas, true);
 
     const light = new HemisphericLight('light', new Vector3(0, 1, 0), scene);
