@@ -72,7 +72,7 @@ function measurePackages(statsFile) {
 					);
 					return inputs.map(([path, input]) => [
 						path,
-						(input.bytesInOutput / sum) * output.bytes,
+						(input.bytesInOutput / (sum || 1)) * output.bytes,
 					]);
 				})
 		: stats.resources
