@@ -9,6 +9,7 @@ export default defineConfig(({ mode }) => ({
 			Sonda({
 				outputDir: 'dist',
 				filename: 'bundle-report',
+				format: ['html', 'json'],
 				open: false,
 				gzip: true,
 			}),
