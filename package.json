@@ -9,7 +9,8 @@
 		"build:analyze": "tsc && vite build --mode analyze",
 		"preview": "vite preview",
 		"lint": "biome lint",
-		"format": "biome format"
+		"format": "biome format",
+		"test:e2e": "playwright test"
 	},
 	"dependencies": {
 		"lit": "^3.3.3"
@@ -17,6 +18,7 @@
 	"devDependencies": {
 		"@babylonjs/core": "^9.40.0",
 		"@biomejs/biome": "2.6.12",
+		"@playwright/test": "^1.66.1",
 		"sonda": "^0.15.0",
 		"typescript": "^7.1.2",
 		"vite": "^8.4.6"

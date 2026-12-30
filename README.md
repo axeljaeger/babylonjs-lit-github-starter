@@ -65,6 +65,7 @@ The dev server is only reachable from your own machine. To open the app on anoth
 - `npm run build` - Build for production
 - `npm run build:analyze` - Build and write a [Sonda](https://sonda.dev/) bundle size report to `dist/bundle-report.html`. Every pull request gets the same report from [bundle-report-action](https://github.com/axeljaeger/bundle-report-action), linked in a comment that also shows how the sizes change. It is also in the **Artifacts** tab, once you enable **Pull Request Artifacts** in the feature preview of your GitHub account
 - `npm run preview` - Preview the production build locally
+- `npm run test:e2e` - Build the app, open it in a real browser and check that the 3D scene appears. Install the browser once with `npx playwright install chromium`. The same test runs for every pull request and before every deployment.
 - `npm run lint` - Run Biome linter
 - `npm run format` - Check the formatting with Biome
 
@@ -156,6 +157,8 @@ export class MyComponent extends LitElement {
 ## Automatic Dependency Upgrades
 
 The repository is prepared to use [Dependabot](https://github.com/dependabot) for automatic dependency updates. Enable it in your repository settings to keep dependencies up to date.
+
+In your own project, updates are not merged automatically. To let `.github/workflows/pull-request.yml` merge minor and patch updates as soon as all workflows succeed, open **Settings** → **Secrets and variables** → **Actions** → **Variables** and create the variable `DEPENDABOT_AUTO_MERGE` with the value `true`.
 
 ## Technologies Used
 
